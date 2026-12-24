@@ -1,5 +1,5 @@
 /*
-  Via e concentração pesquisadas em bulas publicadas na internet (não vêm das aulas).
+  Via e concentração pesquisadas em bulas publicadas na internet.
   Cada item guarda a página de origem em `fonte`. Gerado automaticamente.
 */
 const BULAS = {

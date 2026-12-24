@@ -1,4 +1,4 @@
-/* Layout: visual de "etiqueta", puxado dos slides da aula (faixas amarelas, contorno escuro, letra arredondada).
+/* Layout: visual de "etiqueta", com faixas amarelas, contorno escuro, letra arredondada).
    Tela 1: dois cartões grandes de espécie. Tela 2: barra escura no topo, botões de sistema/classe/lista e
    os medicamentos em cartões lado a lado. */
 :root {
@@ -490,8 +490,8 @@ a.origem:hover { background: var(--azul-fraco); }
 }
 .sintoma-bloco h3 { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.45rem; line-height: 1.2; }
 .sintoma-bloco h3 span { font-family: var(--fonte-texto); font-size: 0.95rem; font-weight: 600; color: var(--suave); }
-.sintoma-aula { color: var(--suave); font-size: 0.93rem; max-width: 90ch; }
-.sintoma-aula b { color: var(--tinta); }
+.sintoma-sobre { color: var(--suave); font-size: 0.93rem; max-width: 90ch; }
+.sintoma-sobre b { color: var(--tinta); }
 
 .sugestao { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--linha); }
 .sugestao-classe {
@@ -809,4 +809,138 @@ button, .opcao, .sug, select, summary { touch-action: manipulation; -webkit-tap-
   .rec-assinatura { flex-direction: column; gap: 28px; }
   .rec-assinatura span:last-child { flex: 1; }
   .dica { max-width: calc(100vw - 60px); }
+}
+
+/* ---------- Modo estudo e casos clínicos ---------- */
+#area-estudo, #area-casos { display: flex; flex-direction: column; gap: 20px; }
+@media print { #area-estudo, #area-casos { display: none !important; } }
+
+.botao-grande {
+  padding: 11px 24px;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--tinta);
+  background: var(--amarelo);
+  border: var(--contorno);
+  border-radius: 999px;
+  box-shadow: var(--sombra-p);
+  cursor: pointer;
+}
+.botao-grande:hover { transform: translate(-1px, -1px); box-shadow: var(--sombra); }
+.botao-grande:disabled { background: var(--linha); color: var(--suave); box-shadow: none; transform: none; cursor: not-allowed; }
+.botao-grande.claro { background: var(--superficie); }
+.botao-grande.ok { background: #bfeccd; }
+.botao-grande.ruim { background: var(--vermelho-fraco); }
+.estudo-inicio { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.estudo-inicio span { color: var(--suave); font-size: 0.93rem; }
+
+.est-topo { display: flex; align-items: center; gap: 16px; font-family: var(--fonte-titulo); font-weight: 500; color: var(--suave); }
+.est-topo .remover { margin-left: auto; }
+.est-barra { height: 10px; border: var(--contorno); border-radius: 999px; background: var(--superficie); overflow: hidden; }
+.est-barra i { display: block; height: 100%; background: var(--amarelo); }
+.est-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px 28px 28px;
+  background: var(--superficie);
+  border: var(--contorno);
+  border-top-width: 10px;
+  border-top-color: var(--azul);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+}
+.est-cartao p { margin: 0; }
+.est-tipo { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--azul); }
+.est-pergunta { font-size: 1.05rem; color: var(--suave); }
+.est-assunto { font-family: var(--fonte-titulo); font-weight: 600; font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.15; text-wrap: balance; }
+.est-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.est-opcao {
+  min-height: 52px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: var(--contorno);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.est-opcao:hover:not(:disabled) { background: var(--amarelo-fraco); }
+.est-opcao.certa { background: #bfeccd; border-color: #17693a; }
+.est-opcao.errada { background: var(--vermelho-fraco); border-color: var(--vermelho); }
+.est-opcao.apagada { opacity: 0.55; }
+.est-resposta { padding: 12px 16px; border-radius: 12px; border-left: 5px solid; line-height: 1.5; }
+.est-resposta.neutra { background: var(--azul-fraco); border-color: var(--azul); }
+.est-resposta.ok { background: #dff5e6; border-color: #1f8a4c; }
+.est-resposta.ruim { background: var(--vermelho-fraco); border-color: var(--vermelho); }
+.est-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.est-placar { font-family: var(--fonte-titulo); font-weight: 700; font-size: 3.4rem; line-height: 1; }
+.est-revisao ul { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+.est-revisao li { padding: 10px 14px; background: var(--fundo); border-radius: 10px; }
+.est-revisao li span { color: var(--suave); font-size: 0.88rem; }
+.est-revisao li p { margin-top: 4px; font-size: 0.93rem; }
+
+.casos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.caso-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 18px 20px;
+  font: inherit;
+  text-align: left;
+  color: var(--tinta);
+  background: var(--amarelo);
+  border: var(--contorno);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+}
+.caso-cartao.gato { background: #c9d0ff; }
+.caso-cartao:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tinta); }
+.caso-nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.8rem; line-height: 1; }
+.caso-idade { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.caso-resumo { margin-top: 6px; flex: 1; }
+.caso-abrir { margin-top: 10px; padding: 4px 14px; background: var(--superficie); border: var(--contorno); border-radius: 999px; font-family: var(--fonte-titulo); font-weight: 600; }
+#caso-voltar { align-self: flex-start; }
+.caso-ficha { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; background: var(--superficie); border: var(--contorno); border-top-width: 8px; border-radius: 16px; box-shadow: var(--sombra); }
+.caso-ficha h3 { margin: 0; font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.9rem; line-height: 1; }
+.caso-ficha header p { margin: 4px 0 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--suave); }
+.caso-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.caso-bloco { padding: 12px 16px; background: var(--fundo); border-radius: 12px; }
+.caso-bloco:last-child { background: var(--amarelo-fraco); }
+.caso-bloco h4, .gabarito h4 { margin: 0 0 6px; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.05rem; }
+.caso-bloco ul { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 18px; list-style: disc; }
+.gabarito { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; background: var(--superficie); border: var(--contorno); border-radius: 16px; box-shadow: var(--sombra); }
+.gabarito h4 { margin-top: 8px; }
+.gab-placar { margin: 0; font-size: 1rem; color: var(--suave); }
+.gab-placar b { font-family: var(--fonte-titulo); font-weight: 700; font-size: 2rem; color: var(--tinta); }
+.gab-lista { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gab-lista li { display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-radius: 10px; border-left: 5px solid; font-size: 0.94rem; }
+.gab-lista li b { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1rem; }
+.gab-lista li.ok { background: #dff5e6; border-color: #1f8a4c; }
+.gab-lista li.faltou { background: var(--laranja-fraco); border-color: #e59a00; }
+.gab-lista li.ruim { background: var(--vermelho-fraco); border-color: var(--vermelho); }
+.gab-lista li.neutro { background: var(--fundo); border-color: var(--linha); }
+.gab-nomes { font-size: 0.86rem; color: var(--suave); }
+.gab-nomes.tox { color: var(--vermelho); font-weight: 600; }
+.gab-nota { margin: 6px 0 0; font-size: 0.84rem; color: var(--suave); font-style: italic; }
+
+@media (max-width: 640px) {
+  .est-cartao { padding: 20px 18px 22px; }
+  .troca button { font-size: 0.92rem; }
+  .botao-grande { min-height: 48px; }
+}
+@media (max-width: 640px) {
+  .troca[aria-label="Funcionalidade"] { flex: 1 1 100%; order: 2; }
+  .troca[aria-label="Espécie"] { flex: 0 0 auto; }
+  .troca[aria-label="Espécie"] button { flex: 0 0 auto; padding-left: 12px; padding-right: 12px; }
 }

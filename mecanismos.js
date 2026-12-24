@@ -1,5 +1,5 @@
 /*
-  Mecanismo de ação de cada medicamento, conforme os slides das aulas.
+  Mecanismo de ação de cada medicamento.
   A busca vai do mais específico para o mais geral:
     1. farmaco["Classe|Nome"]   2. farmaco["Nome"]
     3. grupo["Classe|Grupo"]    4. classe["Classe"]
@@ -83,7 +83,7 @@ const MECANISMOS = {
     "AINEs|Inibidores da ciclo-oxigenase com fraca ação anti-inflamatória":
       "Inibidor da ciclo-oxigenase com fraca ação anti-inflamatória.",
     "AINEs|Outros AINEs":
-      "A aula classifica como \"outros AINEs\" e não detalha o mecanismo de ação.",
+      "Classificado como \"outros AINEs\"; mecanismo de ação não detalhado.",
 
     "Antitussígenos|Narcóticos":
       "Agente narcótico: age no SNC, inibindo as respostas do centro da tosse aos estímulos que chegam.",
@@ -143,7 +143,7 @@ const MECANISMOS = {
       "Interage com as pontes dissulfídricas das mucoproteínas, deixando o muco mais fluido.",
 
     "Vitaminas do complexo B":
-      "A aula cita como estimulante de apetite e não detalha o mecanismo de ação.",
+      "Estimulante de apetite; mecanismo de ação não detalhado.",
     "Buclizina":
       "Bloqueia o receptor H1 da histamina. No SNC, a histamina participa do estado de vigília e da regulação do apetite.",
     "Ciproeptadina":
@@ -173,9 +173,9 @@ const MECANISMOS = {
     "Pimobendan":
       "Inotropismo positivo: aumenta a interação do Ca com a troponina C, melhorando a eficácia contrátil. Vasodilatação: inibe a fosfodiesterase V (PDE5) dos vasos, reduzindo a pré e a pós-carga.",
     "Milrinona":
-      "Inodilatador: aumenta a contratilidade miocárdica e faz vasodilatação arteriolar importante. A aula não detalha o alvo molecular.",
+      "Inodilatador: aumenta a contratilidade miocárdica e faz vasodilatação arteriolar importante. Alvo molecular não detalhado.",
     "Anrinona":
-      "Inodilatador: aumenta a contratilidade miocárdica e faz vasodilatação arteriolar importante. A aula não detalha o alvo molecular.",
+      "Inodilatador: aumenta a contratilidade miocárdica e faz vasodilatação arteriolar importante. Alvo molecular não detalhado.",
     "Nitroglicerina":
       "Venodilatador de ação direta. " + MEC_NO,
     "Hidralazina":

@@ -45,7 +45,7 @@
     { nome: "Intrauterina", re: /intrauter/i },
     { nome: "Oftálmica", re: /oft[áa]lm|col[íi]rio/i },
   ];
-  // Transforma o texto livre da via (aula ou bula) em etiquetas com os nomes padronizados.
+  // Transforma o texto livre da via (cadastro ou bula) em etiquetas com os nomes padronizados.
   /* ---- Só o que vale para a espécie aberta: tira dos textos de via e concentração o que é da outra ---- */
   const RE_CAO = /c[ãa]es|c[ãa]o\b|canin/i;
   const RE_GATO = /gatos?\b|felin/i;
@@ -106,7 +106,7 @@
   }
 
   /* ---- Regras por espécie ---- */
-  // Faixa do medicamento: "toxico" (a aula cita toxicidade do próprio medicamento),
+  // Faixa do medicamento: "toxico" (toxicidade do próprio medicamento),
   // "principal" ou "outro".
   const toxicidadeDe = (f, especie) => (f[especie] || {}).toxico || f.toxico || "";
   function faixaDe(f, especie) {
@@ -162,14 +162,14 @@
     const idDica = "dica-" + ++contadorDica;
     const partes = [];
 
-    // Via e concentração: primeiro o que a aula traz; se faltar, o que foi achado em bula.
+    // Via e concentração: primeiro o cadastro principal; se faltar, o que foi achado em bula.
     const bula = (typeof BULAS !== "undefined" && BULAS[f.nome]) || {};
-    const campo = (rotulo, daAula, daBula) => {
+    const campo = (rotulo, daBase, daBula) => {
       const mostrar = rotulo === "Via" ? htmlVias : htmlConc;
       let dd;
-      daAula = paraEspecie(daAula);
+      daBase = paraEspecie(daBase);
       daBula = paraEspecie(daBula);
-      if (daAula) dd = "<dd>" + mostrar(daAula) + ' <span class="origem">aula</span></dd>';
+      if (daBase) dd = "<dd>" + mostrar(daBase) + "</dd>";
       else if (daBula)
         dd = "<dd>" + mostrar(daBula) + ' <a class="origem" href="' + esc(bula.fonte) +
           '" target="_blank" rel="noopener">bula' + (/^vet/i.test(bula.uso) ? " veterinária" : /^hum/i.test(bula.uso) ? " humana" : "") + "</a></dd>";
@@ -191,7 +191,7 @@
     if (e.alerta) partes.push('<p class="aviso cuidado"><b>Cuidado em ' + plural + "</b><span>" + esc(e.alerta) + "</span></p>");
     if (f.geral) partes.push('<p class="aviso cuidado"><b>Atenção</b><span>' + esc(f.geral) + "</span></p>");
     if (e.info) partes.push('<p class="aviso info"><b>' + esc(ESPECIES[especie].nome) + "</b><span>" + esc(e.info) + "</span></p>");
-    if (f.so) partes.push('<p class="aviso info"><b>Só ' + plural + "</b><span>A aula cita este medicamento apenas para " + plural + ".</span></p>");
+    if (f.so) partes.push('<p class="aviso info"><b>Só ' + plural + "</b><span>Medicamento usado apenas em " + plural + ".</span></p>");
     if (e.dose && !e.nao && !(f[especie] || {}).toxico) partes.push('<p class="dose"><b>Dose ' + ESPECIES[especie].para + ":</b> " + esc(e.dose) + "</p>");
     else if (!e.dose && !e.nao && !e.toxico && !f.toxico && typeof DOSES_EXTERNAS !== "undefined") {
       const ext = (DOSES_EXTERNAS[f.nome] || {})[especie];
@@ -337,6 +337,7 @@
     ["cao", "gato"].forEach((e) => $("troca-" + e).setAttribute("aria-pressed", String(e === especie)));
     desenhar();
     if (window.SintomasUI) window.SintomasUI.trocarEspecie();
+    if (window.EstudoUI) window.EstudoUI.trocarEspecie();
   }
 
   /* No toque (iPhone) não existe "passar o mouse": tocar no nome abre o mecanismo de ação; tocar fora fecha. */
@@ -360,10 +361,11 @@
   /* Alterna entre a lista por classe e a escolha por sintomas. */
   function mostrarModo(modo) {
     estado.modo = modo;
-    $("area-classes").hidden = modo !== "classes";
-    $("area-sintomas").hidden = modo !== "sintomas";
+    ["classes", "sintomas", "estudo", "casos"].forEach((m) => {
+      $("area-" + m).hidden = m !== modo;
+      $("modo-" + m).setAttribute("aria-pressed", String(m === modo));
+    });
     document.querySelector(".busca").hidden = modo !== "classes";
-    ["classes", "sintomas"].forEach((m) => $("modo-" + m).setAttribute("aria-pressed", String(m === modo)));
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("[data-modo]").forEach((b) =>

@@ -1,10 +1,8 @@
 /*
   Escolha de medicamentos a partir dos sintomas e cálculo de dose.
 
-  - Os sintomas, as definições e as causas vêm da Aula 03 (Anamnese).
-  - O cálculo segue a Aula 04 (Cálculo de Fármacos).
-  - A ligação "sintoma -> classe de medicamento" foi montada a partir das indicações que as aulas
-    de farmacologia dão para cada classe. A Aula 03 não indica tratamento.
+  - Cada sintoma traz a definição e as causas mais comuns.
+  - A ligação "sintoma -> classe de medicamento" foi montada pelas indicações de cada classe.
 
   Em `classes`, cada item pode ser:
     "Classe"                 todos os medicamentos da classe
@@ -19,14 +17,14 @@ const SINTOMAS = [
         id: "apetite",
         nome: "Falta de apetite",
         termo: "hiporexia / anorexia",
-        aula: "Hiporexia é apetite diminuído; anorexia é sem apetite. A anorexia é inespecífica e precisa ser investigada.",
+        sobre: "Hiporexia é apetite diminuído; anorexia é sem apetite. A anorexia é inespecífica e precisa ser investigada.",
         classes: ["Estimulantes de apetite"],
       },
       {
         id: "vomito",
         nome: "Vômito",
         termo: "êmese",
-        aula: "Expulsão forçada de conteúdo gástrico. Agudo: até 2 semanas; crônico: mais de 2 semanas. Causas: dieta, corpo estranho, parvovirose, gastrite, pancreatite, doença renal crônica, piometra.",
+        sobre: "Expulsão forçada de conteúdo gástrico. Agudo: até 2 semanas; crônico: mais de 2 semanas. Causas: dieta, corpo estranho, parvovirose, gastrite, pancreatite, doença renal crônica, piometra.",
         cuidado: "Investigue a causa antes de tratar. Regurgitação (processo passivo) sugere megaesôfago.",
         classes: ["Antieméticos", "Pró-cinéticos"],
       },
@@ -34,14 +32,14 @@ const SINTOMAS = [
         id: "hematemese",
         nome: "Vômito com sangue",
         termo: "hematêmese",
-        aula: "Mucosa gastroduodenal lesionada. Causas: gastrite, neoplasias, fármacos (AINEs), corpos estranhos; secundárias: doença renal, hepatopatias, coagulopatias.",
+        sobre: "Mucosa gastroduodenal lesionada. Causas: gastrite, neoplasias, fármacos (AINEs), corpos estranhos; secundárias: doença renal, hepatopatias, coagulopatias.",
         classes: ["Bloqueadores da secreção de HCl"],
       },
       {
         id: "diarreia",
         nome: "Diarreia",
         termo: "com ou sem sangue",
-        aula: "Aumento no número de evacuações e perda de consistência das fezes. Causas intestinais: verminose, inflamatória, viral. Extraintestinais: hepatopatias, pancreatites, doença renal crônica, medicamentos (gabapentina, pimobendan). Melena é sangue digerido; hematoquezia é sangue vivo.",
+        sobre: "Aumento no número de evacuações e perda de consistência das fezes. Causas intestinais: verminose, inflamatória, viral. Extraintestinais: hepatopatias, pancreatites, doença renal crônica, medicamentos (gabapentina, pimobendan). Melena é sangue digerido; hematoquezia é sangue vivo.",
         classes: ["Adsorventes", "Nitroimidazólicos", "Sulfas", "Quinolonas"],
         notaClasses: {
           "Nitroimidazólicos": "Indicado para giardíase.",
@@ -53,7 +51,7 @@ const SINTOMAS = [
         id: "gases",
         nome: "Gases",
         termo: "distensão abdominal",
-        aula: "Gases estão entre os maiores problemas do trato gastrointestinal.",
+        sobre: "Gases estão entre os maiores problemas do trato gastrointestinal.",
         cuidado: "Dilatação abdominal com som timpânico pode ser torção gástrica: urgência cirúrgica.",
         classes: ["Antifiséticos"],
       },
@@ -61,14 +59,14 @@ const SINTOMAS = [
         id: "tenesmo",
         nome: "Dificuldade de defecar",
         termo: "tenesmo / disquesia",
-        aula: "Tenesmo ou disquesia é a dificuldade de defecar; há retenção de fezes.",
+        sobre: "Tenesmo ou disquesia é a dificuldade de defecar; há retenção de fezes.",
         classes: ["Catárticos"],
       },
       {
         id: "colica",
         nome: "Dor abdominal",
         termo: "cólica / desconforto",
-        aula: "Desconforto e dor abdominal aparecem nos casos clínicos da disciplina.",
+        sobre: "Desconforto e dor abdominal acompanham várias doenças do trato gastrointestinal.",
         classes: ["Antiespasmódico"],
       },
     ],
@@ -80,7 +78,7 @@ const SINTOMAS = [
         id: "tosse-seca",
         nome: "Tosse seca",
         termo: "improdutiva",
-        aula: "Causas: cardiopatias (tosse seca) e colapso de traqueia.",
+        sobre: "Causas: cardiopatias (tosse seca) e colapso de traqueia.",
         cuidado: "Não usar antitussígeno com secreção abundante nem junto com expectorantes.",
         classes: ["Antitussígenos"],
       },
@@ -88,14 +86,14 @@ const SINTOMAS = [
         id: "tosse-produtiva",
         nome: "Tosse com secreção",
         termo: "produtiva",
-        aula: "Causas: pneumonias (presença de secreção) e edema pulmonar. A tosse produtiva não deve ser suprimida.",
+        sobre: "Causas: pneumonias (presença de secreção) e edema pulmonar. A tosse produtiva não deve ser suprimida.",
         classes: ["Expectorantes reflexos", "Expectorantes mucolíticos"],
       },
       {
         id: "dispneia",
         nome: "Dificuldade de respirar",
         termo: "dispneia / taquipneia",
-        aula: "Causas pulmonares: edema pulmonar, pneumonias, asma, neoplasia. Extrapulmonares: obstruções do trato respiratório superior, contusão pulmonar, fratura de costela, ruptura diafragmática.",
+        sobre: "Causas pulmonares: edema pulmonar, pneumonias, asma, neoplasia. Extrapulmonares: obstruções do trato respiratório superior, contusão pulmonar, fratura de costela, ruptura diafragmática.",
         classes: ["Broncodilatadores", "Anti-inflamatório inalatório", "Diuréticos de alça", "Vasodilatadores:Nitroprussiato de sódio"],
         notaClasses: {
           "Broncodilatadores": "Para bronquite e asma felina.",
@@ -107,14 +105,14 @@ const SINTOMAS = [
         id: "secrecao-nasal",
         nome: "Secreção nasal e espirros",
         termo: "rinite / sinusite",
-        aula: "Tentativa de expulsar algo da via aérea. Causas: corpo estranho nasal, processos alérgicos e, em gatos, infecções virais. Epistaxe (sangue) sugere distúrbio de coagulação.",
+        sobre: "Tentativa de expulsar algo da via aérea. Causas: corpo estranho nasal, processos alérgicos e, em gatos, infecções virais. Epistaxe (sangue) sugere distúrbio de coagulação.",
         classes: ["Descongestionantes"],
       },
       {
         id: "cansaco",
         nome: "Cansaço fácil",
         termo: "intolerância ao exercício",
-        aula: "Causas: cardiopatia, alterações respiratórias, obesidade.",
+        sobre: "Causas: cardiopatia, alterações respiratórias, obesidade.",
         classes: ["Inodilatadores", "Vasodilatadores>Inibidores da ECA", "Diuréticos de alça", "Digitálicos"],
         notaClasses: { "Vasodilatadores": "Inibidores da ECA: insuficiência cardíaca." },
       },
@@ -122,7 +120,7 @@ const SINTOMAS = [
         id: "sincope",
         nome: "Desmaio",
         termo: "síncope",
-        aula: "Perda súbita da consciência. Causas cardíacas: insuficiência cardíaca, cardiomiopatia dilatada, arritmias. Extracardíacas: colapso de traqueia, alterações neurológicas, anemia, hipoglicemia, hipertensão pulmonar.",
+        sobre: "Perda súbita da consciência. Causas cardíacas: insuficiência cardíaca, cardiomiopatia dilatada, arritmias. Extracardíacas: colapso de traqueia, alterações neurológicas, anemia, hipoglicemia, hipertensão pulmonar.",
         classes: ["Antiarrítmicos", "Outros agentes", "Inodilatadores", "Vasodilatadores:Sildenafila"],
         notaClasses: {
           "Outros agentes": "Para bradiarritmias.",
@@ -138,7 +136,7 @@ const SINTOMAS = [
         id: "polaquiuria",
         nome: "Urina muitas vezes, em pouca quantidade",
         termo: "polaquiúria",
-        aula: "Aumento marcante da frequência de micção, em baixa quantidade. Causas: cistite e DTUIF (doença do trato urinário inferior de felinos).",
+        sobre: "Aumento marcante da frequência de micção, em baixa quantidade. Causas: cistite e DTUIF (doença do trato urinário inferior de felinos).",
         classes: ["Quinolonas", "Sulfas"],
         notaClasses: {
           "Quinolonas": "Indicadas para o sistema gênito-urinário.",
@@ -149,7 +147,7 @@ const SINTOMAS = [
         id: "disuria",
         nome: "Dificuldade de urinar",
         termo: "disúria",
-        aula: "Dificuldade de urinar; pode haver obstrução por litíases (rim, ureter, vesícula urinária, uretra).",
+        sobre: "Dificuldade de urinar; pode haver obstrução por litíases (rim, ureter, vesícula urinária, uretra).",
         classes: ["Vasodilatadores:Prazosina"],
         notaClasses: { "Vasodilatadores": "Prazosina: citada como dilatador uretral/ureteral em gatos com obstrução." },
       },
@@ -157,21 +155,21 @@ const SINTOMAS = [
         id: "oliguria",
         nome: "Pouca ou nenhuma urina",
         termo: "oligúria / anúria",
-        aula: "Causas: doença renal crônica em grau avançado, desidratação, hipotensão grave.",
+        sobre: "Causas: doença renal crônica em grau avançado, desidratação, hipotensão grave.",
         classes: ["Osmóticos"],
       },
       {
         id: "edema",
         nome: "Acúmulo de líquido",
         termo: "edema / líquido livre",
-        aula: "Na insuficiência cardíaca congestiva há acúmulo de líquido; os diuréticos reduzem o excesso de fluido.",
+        sobre: "Na insuficiência cardíaca congestiva há acúmulo de líquido; os diuréticos reduzem o excesso de fluido.",
         classes: ["Diuréticos de alça", "Tiazídicos", "Poupadores de potássio"],
       },
       {
         id: "secrecao-vulvar",
         nome: "Secreção vulvar",
         termo: "purulenta ou sanguinolenta",
-        aula: "Infecção ou inflamação das vias urinárias ou reprodutivas: piometra, vaginite.",
+        sobre: "Infecção ou inflamação das vias urinárias ou reprodutivas: piometra, vaginite.",
         cuidado: "O tratamento da piometra é cirúrgico (OSH).",
         classes: ["Quinolonas"],
         notaClasses: { "Quinolonas": "Indicadas para piometras." },
@@ -185,14 +183,14 @@ const SINTOMAS = [
         id: "febre",
         nome: "Febre",
         termo: "",
-        aula: "Na inflamação ou infecção há produção de pirógenos, que elevam o limiar de temperatura no hipotálamo.",
+        sobre: "Na inflamação ou infecção há produção de pirógenos, que elevam o limiar de temperatura no hipotálamo.",
         classes: ["AINEs:Dipirona (metamizol)"],
       },
       {
         id: "dor",
         nome: "Dor e inflamação",
         termo: "",
-        aula: "AINEs: inflamações em geral e dor de baixa a moderada intensidade. AIEs: inflamação, dor, alergias e doenças autoimunes.",
+        sobre: "AINEs: inflamações em geral e dor de baixa a moderada intensidade. AIEs: inflamação, dor, alergias e doenças autoimunes.",
         classes: ["AINEs", "AIEs"],
       },
     ],
@@ -300,7 +298,7 @@ const SINTOMAS = [
     return (
       '<section class="sintoma-bloco">' +
         "<h3>" + esc(s.nome) + (s.termo ? ' <span>' + esc(s.termo) + "</span>" : "") + "</h3>" +
-        '<p class="sintoma-aula"><b>Na aula:</b> ' + esc(s.aula) + "</p>" +
+        '<p class="sintoma-sobre"><b>Sobre:</b> ' + esc(s.sobre) + "</p>" +
         (s.cuidado ? '<p class="aviso cuidado"><b>Atenção</b><span>' + esc(s.cuidado) + "</span></p>" : "") +
         blocos.join("") +
       "</section>"
@@ -350,7 +348,7 @@ const SINTOMAS = [
     return '<ol class="passos">' + passo(1, "Sintomas e medicamentos") + passo(2, "Dados do animal e cálculo") + "</ol>";
   }
 
-  /* ---- Passo 2: dados do animal e cálculo (Aula 04) ---- */
+  /* ---- Passo 2: dados do animal e cálculo ---- */
   function valoresDe(chave) {
     if (!estado.calc[chave])
       estado.calc[chave] = { dose: "", forma: "liquido", tipo: "mgml", v1: "", v2: "", unid: "g", cp: "", via: "", intervalo: "", dias: "" };
@@ -462,7 +460,7 @@ const SINTOMAS = [
     );
   }
 
-  /* ---- Opções prontas: doses e apresentações tiradas do texto da aula ou da bula ---- */
+  /* ---- Opções prontas: doses e apresentações tiradas do texto do cadastro ou da bula ---- */
   const NUM = "\\d+(?:\\.\\d{3})*(?:,\\d+)?";
   const semMilhar = (t) => t.replace(/\.(?=\d{3})/g, "");
 
@@ -545,7 +543,7 @@ const SINTOMAS = [
     return lista;
   }
 
-  // Dose pesquisada fora da aula (doses.js), só quando a aula não traz e o fármaco não é vetado na espécie.
+  // Dose pesquisada em bulas e manuais (doses.js), só quando o cadastro não traz e o fármaco não é vetado na espécie.
   function doseExterna(f) {
     const especie = A.especie();
     const e = f[especie] || {};
@@ -559,7 +557,7 @@ const SINTOMAS = [
     const bula = (typeof BULAS !== "undefined" && BULAS[i.f.nome]) || {};
     const ext = doseExterna(i.f);
     let doses = dosesDe(e.dose).map((d) => ({ valor: d, rot: d + " mg/kg" }));
-    // Sem dose na aula: usa a faixa pesquisada (mínima e máxima), convertendo mcg/kg para mg/kg.
+    // Sem dose no cadastro: usa a faixa pesquisada (mínima e máxima), convertendo mcg/kg para mg/kg.
     if (!doses.length && ext && (ext.unidade === "mg/kg" || ext.unidade === "mcg/kg")) {
       const vistos = [];
       [ext.min, ext.max].forEach((n) => {
@@ -598,7 +596,7 @@ const SINTOMAS = [
     });
     return (
       grupo("Dose", op.doses.map((d) => botao('data-dose="' + esc(d.valor) + '"', num(v.dose) === num(d.valor),
-          "<b>" + esc(d.rot) + "</b>" + (d.externa ? "<small>fonte externa</small>" : "<small>aula</small>"))),
+          "<b>" + esc(d.rot) + "</b>" + (d.externa ? "<small>fonte externa</small>" : ""))),
         "sem dose em mg/kg para esta espécie: digite abaixo") +
       (op.aps.length
         ? (liquidos.length ? grupo("Líquido ou injetável", liquidos) : "") + (solidos.length ? grupo("Comprimido ou cápsula", solidos) : "")
@@ -612,7 +610,7 @@ const SINTOMAS = [
     const e = i.f[especie] || {};
     const bula = (typeof BULAS !== "undefined" && BULAS[i.f.nome]) || {};
     const via = A.paraEspecie(buscarPorChave(VIAS, i.f, i.g, i.c)) || A.paraEspecie(bula.via);
-    const concAula = A.paraEspecie(buscarPorChave(CONCENTRACOES, i.f, i.g, i.c));
+    const concBase = A.paraEspecie(buscarPorChave(CONCENTRACOES, i.f, i.g, i.c));
     const concBula = A.paraEspecie(bula.conc);
     const id = "c" + chave.replace(/[^a-zA-Z0-9]/g, "");
     const campo = (rot, nome, extra) =>
@@ -625,15 +623,15 @@ const SINTOMAS = [
 
     const refs = [];
     const ext = doseExterna(i.f);
-    if (e.dose) refs.push("<div><dt>Dose</dt><dd>" + esc(e.dose) + ' <span class="origem">aula</span></dd></div>');
+    if (e.dose) refs.push("<div><dt>Dose</dt><dd>" + esc(e.dose) + "</dd></div>");
     else if (ext)
       refs.push("<div><dt>Dose</dt><dd>" + esc(ext.texto) + ' <a class="origem" href="' + esc(ext.fonte) +
         '" target="_blank" rel="noopener">fonte externa</a></dd></div>');
-    else refs.push('<div><dt>Dose</dt><dd class="falta">não encontrada na aula nem na pesquisa; consulte o bulário</dd></div>');
+    else refs.push('<div><dt>Dose</dt><dd class="falta">não encontrada; consulte o bulário</dd></div>');
     if (via) refs.push("<div><dt>Via</dt><dd>" + A.htmlVias(via) + "</dd></div>");
-    if (concAula || concBula)
-      refs.push('<div class="ficha-conc"><dt>Concentração</dt><dd>' + A.htmlConc(concAula || concBula) +
-        (concAula ? ' <span class="origem">aula</span>'
+    if (concBase || concBula)
+      refs.push('<div class="ficha-conc"><dt>Concentração</dt><dd>' + A.htmlConc(concBase || concBula) +
+        (concBase ? ""
           : ' <a class="origem" href="' + esc(bula.fonte) + '" target="_blank" rel="noopener">bula</a>') + "</dd></div>");
 
     const liquido =
@@ -682,23 +680,23 @@ const SINTOMAS = [
   const daClasse = (...nomes) => (i) => nomes.includes(i.c.nome);
   const comNome = (re) => (i) => re.test(i.f.nome);
   const COMBINACOES = [
-    { a: daClasse("Macrolídeos"), b: comNome(/^Cloranfenicol/i), tipo: "evitar", aula: true,
+    { a: daClasse("Macrolídeos"), b: comNome(/^Cloranfenicol/i), tipo: "evitar",
       texto: "Macrolídeo com cloranfenicol: os dois se ligam no mesmo ponto do ribossomo (50S) e um atrapalha o outro (antagonismo)." },
-    { a: daClasse("Aminoglicosídeos"), b: comNome(/^Cloranfenicol/i), tipo: "evitar", aula: true,
+    { a: daClasse("Aminoglicosídeos"), b: comNome(/^Cloranfenicol/i), tipo: "evitar",
       texto: "Aminoglicosídeo com cloranfenicol: antagonismo, por inibição dos mecanismos de permeabilidade celular." },
-    { a: daClasse("Sulfas"), b: comNome(/proca[íi]na/i), tipo: "evitar", aula: true,
-      texto: "Sulfa com procaína: a procaína é derivada do PABA e a aula manda evitar o uso junto com sulfas." },
-    { a: comNome(/^Diltiazem/i), b: comNome(/^Prazosina/i), tipo: "evitar", aula: true,
-      texto: "Diltiazem com prazosina: a aula diz para não usar o diltiazem junto com bloqueadores alfa-adrenérgicos." },
-    { a: comNome(/imipen|cefoxitina/i), b: daClasse("Penicilinas"), tipo: "cuidado", aula: true,
+    { a: daClasse("Sulfas"), b: comNome(/proca[íi]na/i), tipo: "evitar",
+      texto: "Sulfa com procaína: a procaína é derivada do PABA, que anula o efeito das sulfas." },
+    { a: comNome(/^Diltiazem/i), b: comNome(/^Prazosina/i), tipo: "evitar",
+      texto: "Diltiazem com prazosina: o diltiazem não deve ser usado junto com bloqueadores alfa-adrenérgicos." },
+    { a: comNome(/imipen|cefoxitina/i), b: daClasse("Penicilinas"), tipo: "cuidado",
       texto: "Imipeném ou cefoxitina com betalactâmicos mais antigos: induzem betalactamases, que inativam os instáveis a essa enzima (antagonismo)." },
-    { a: daClasse.apply(null, BETALACT), b: daClasse("Aminoglicosídeos"), tipo: "sinergia", aula: true,
+    { a: daClasse.apply(null, BETALACT), b: daClasse("Aminoglicosídeos"), tipo: "sinergia",
       texto: "Betalactâmico com aminoglicosídeo: sinergismo, um facilita a entrada do outro na bactéria." },
-    { a: daClasse("AINEs"), b: daClasse("AIEs"), tipo: "evitar", aula: false,
+    { a: daClasse("AINEs"), b: daClasse("AIEs"), tipo: "evitar",
       texto: "AINE com corticoide: soma o risco de úlcera e sangramento gastrointestinal e de lesão renal." },
-    { a: daClasse("AINEs"), mesma: true, tipo: "evitar", aula: false,
+    { a: daClasse("AINEs"), mesma: true, tipo: "evitar",
       texto: "Dois AINEs ao mesmo tempo: não aumenta o efeito e soma os efeitos adversos (estômago e rim)." },
-    { a: daClasse("Aminoglicosídeos"), b: daClasse("Diuréticos de alça"), tipo: "cuidado", aula: false,
+    { a: daClasse("Aminoglicosídeos"), b: daClasse("Diuréticos de alça"), tipo: "cuidado",
       texto: "Aminoglicosídeo com diurético de alça: somam o risco de lesão renal e de ototoxicidade." },
   ];
 
@@ -722,7 +720,7 @@ const SINTOMAS = [
     const rot = { evitar: "Evitar junto", cuidado: "Cuidado", sinergia: "Boa associação" };
     return combinacoes().map((x) =>
       '<p class="aviso combinacao ' + x.r.tipo + '"><b>' + rot[x.r.tipo] + ": " + esc(x.nomes.join(" + ")) + "</b><span>" +
-      esc(x.r.texto) + ' <span class="origem">' + (x.r.aula ? "aula" : "fora da aula") + "</span></span></p>").join("");
+      esc(x.r.texto) + "</span></p>").join("");
   }
 
   function atualizarCombinacoes() {
@@ -792,7 +790,7 @@ const SINTOMAS = [
         '<label class="campo"><span>Tutor</span><input type="text" id="pac-tutor" value="' + esc(estado.paciente.tutor) + '" autocomplete="off"></label>' +
         '<p class="campo"><span>Espécie</span><b>' + esc(A.ESPECIES[especie].nome) + "</b></p>" +
       "</div>" +
-      '<p class="formula"><b>Fórmula da aula:</b> volume (mL) = peso × dose ÷ concentração. Para comprimido: mg total = peso × dose, depois se acha a fração que não ultrapassa o total. Porcentagem × 10 = mg/mL. Com dois fármacos no frasco, usa-se o de maior concentração.</p>' +
+      '<p class="formula"><b>Fórmula:</b> volume (mL) = peso × dose ÷ concentração. Para comprimido: mg total = peso × dose, depois se acha a fração que não ultrapassa o total. Porcentagem × 10 = mg/mL. Com dois fármacos no frasco, usa-se o de maior concentração.</p>' +
       '<div id="combinacoes" class="combinacoes">' + htmlCombinacoes() + "</div>" +
       '<h3 class="titulo-calc" id="titulo-calc"></h3>' +
       (itens.length

@@ -1,27 +1,26 @@
 /*
-  Conteúdo extraído das aulas de Farmacologia (M.V. Fernanda Santos).
+  Medicamentos por sistema e classe, com as observações de cada espécie.
   Cada fármaco:
     nome      nome do princípio ativo
-    marcas    especialidades farmacêuticas citadas na aula
-    destaque  true quando a aula circulou/destacou o fármaco
-    notas     observações gerais da aula
+    marcas    especialidades farmacêuticas (nomes comerciais)
+    destaque  true para os fármacos de maior destaque na classe
+    notas     observações gerais
     geral     alerta que vale para as duas espécies
-    so        "gato" ou "cao" quando a aula cita o fármaco só para uma espécie
+    so        "gato" ou "cao" quando o fármaco é só de uma espécie
     cao/gato  { dose, alerta, nao, info }
               nao    = motivo para não usar nessa espécie
               alerta = cuidado nessa espécie
               info   = observação positiva ou neutra para a espécie
 */
 
-const SO_CAO = "A tabela da aula traz dose só para cão.";
+const SO_CAO = "Dose de referência disponível só para cão.";
 const UNIDADE_INFUSAO =
-  "A tabela do slide traz a unidade como mg/kg/min. Em infusão contínua este fármaco costuma ser dosado em µg/kg/min: confira antes de calcular.";
+  "A tabela de referência traz a unidade como mg/kg/min. Em infusão contínua este fármaco costuma ser dosado em µg/kg/min: confira antes de calcular.";
 
 const SISTEMAS = [
   {
     id: "anti-inflamatorios",
     nome: "Anti-inflamatórios",
-    aula: "Aula 01",
     classes: [
       {
         nome: "AINEs",
@@ -155,7 +154,7 @@ const SISTEMAS = [
                 nome: "Hidrocortisona",
                 destaque: true,
                 marcas: "Berlison, Flebocortid, Solu-Cortef",
-                notas: ["Medicamento de escolha para terapia de reposição e em emergências.", "Anotação da aula: pulmão."],
+                notas: ["Medicamento de escolha para terapia de reposição e em emergências.", "Anotação: pulmão."],
               },
               {
                 nome: "Cortisona",
@@ -172,7 +171,7 @@ const SISTEMAS = [
                 destaque: true,
                 marcas: "Dermacorten, Pred Fort",
                 notas: ["Medicamento de escolha para terapias sistêmicas anti-inflamatórias e/ou imunossupressivas de caráter crônico."],
-                gato: { info: "Marcada na aula como o corticoide para felinos." },
+                gato: { info: "É o corticoide de escolha para felinos." },
               },
               {
                 nome: "Prednisona",
@@ -184,7 +183,7 @@ const SISTEMAS = [
                 nome: "Metilprednisolona",
                 destaque: true,
                 marcas: "Depo-Medrol, Corti-Dural, Solu Medrol",
-                notas: ["Anti-inflamatória e imunossupressiva, eficiente sob a forma de acetato.", "Anotação da aula: depósito."],
+                notas: ["Anti-inflamatória e imunossupressiva, eficiente sob a forma de acetato.", "Anotação: depósito."],
               },
               {
                 nome: "Triancinolona",
@@ -219,7 +218,6 @@ const SISTEMAS = [
   {
     id: "antimicrobianos",
     nome: "Antimicrobianos",
-    aula: "Aula 02",
     classes: [
       {
         nome: "Penicilinas",
@@ -494,7 +492,6 @@ const SISTEMAS = [
   {
     id: "respiratorio",
     nome: "Sistema respiratório",
-    aula: "Aula 03",
     classes: [
       {
         nome: "Expectorantes reflexos",
@@ -630,7 +627,6 @@ const SISTEMAS = [
   {
     id: "tgi",
     nome: "Sistema gastrointestinal",
-    aula: "Aula 04",
     classes: [
       {
         nome: "Estimulantes de apetite",
@@ -816,7 +812,6 @@ const SISTEMAS = [
   {
     id: "diureticos",
     nome: "Diuréticos",
-    aula: "Sistema renal",
     classes: [
       {
         nome: "Diuréticos de alça",
@@ -865,7 +860,6 @@ const SISTEMAS = [
   {
     id: "cardiovascular",
     nome: "Sistema cardiovascular",
-    aula: "Cardiovasculares",
     classes: [
       {
         nome: "Digitálicos",
@@ -920,7 +914,7 @@ const SISTEMAS = [
                 marcas: "Revivan",
                 notas: ["IV, em infusão lenta. Em baixas doses melhora o fluxo renal."],
                 geral: UNIDADE_INFUSAO,
-                desuso: "Em desuso, segundo a aula.",
+                desuso: "Em desuso.",
                 cao: { dose: "Velocidade de infusão: 2 a 8 por kg/min" },
                 gato: { dose: "Velocidade de infusão: 2 a 8 por kg/min" },
               },
@@ -1011,7 +1005,7 @@ const SISTEMAS = [
                 cao: { dose: "0,5 a 2 mg/kg, 2 vezes/dia, VO" },
                 gato: {
                   alerta:
-                    "O material se contradiz: a tabela de posologia diz \"gato: não usar\", mas o slide cita uso em gatos como dilatador uretral/ureteral em casos de obstrução. Confirme com a professora.",
+                    "As referências se contradizem: a tabela de posologia diz \"gato: não usar\", mas há citação de uso em gatos como dilatador uretral/ureteral em casos de obstrução. Confirme antes de usar.",
                 },
               },
               {
@@ -1162,8 +1156,8 @@ const SISTEMAS = [
 
 /*
   Medicamentos principais de cada classe.
-  Entram aqui os que a aula tratou individualmente (slide próprio, tabela de dose ou quadro de resumo),
-  além dos que têm destaque: true (circulados nos slides). O restante aparece em "Outros".
+  Entram aqui os fármacos tratados individualmente (com tabela de dose ou quadro de resumo),
+  além dos que têm destaque: true. O restante aparece em "Outros".
 */
 const PRINCIPAIS = new Set([
   // Antimicrobianos
@@ -1190,7 +1184,7 @@ const PRINCIPAIS = new Set([
 ]);
 
 /*
-  Toxicidade que a aula atribui à classe inteira (e não a um medicamento específico).
+  Toxicidade atribuída à classe inteira (e não a um medicamento específico).
   Aparece como aviso em cada medicamento da classe, sem tirá-lo da faixa em que está.
 */
 const TOXICIDADE_CLASSE = {
@@ -1201,9 +1195,9 @@ const TOXICIDADE_CLASSE = {
 };
 
 /*
-  Via de administração e concentração (apresentação), só com o que consta no material das aulas.
+  Via de administração e concentração (apresentação), do cadastro principal.
   Chave: "Classe|Nome", "Nome" ou "@Classe" (vale para a classe inteira).
-  O que não está aqui aparece no site como "não consta na aula".
+  O que não está aqui é completado pelas bulas (bulas.js).
 */
 const VIAS = {
   // Antimicrobianos

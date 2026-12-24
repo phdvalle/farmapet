@@ -1,4 +1,4 @@
-/* Doses pesquisadas fora das aulas (bulas veterinárias e manuais). Usadas só quando a aula não traz a dose. */
+/* Doses pesquisadas em bulas veterinárias e manuais. Usadas quando o cadastro principal não traz a dose. */
 const DOSES_EXTERNAS = {
  "Hidrocortisona": {
   "cao": {
